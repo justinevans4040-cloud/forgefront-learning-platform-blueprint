@@ -1,0 +1,18 @@
+# Local extract of DOCX (regenerable; not source of truth)
+_blueprint_extract.txt
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.log
+
+# Node (when contracts package lands)
+node_modules/
+**/node_modules/
+
+# Env / secrets
+.env
+.env.*
+*.pem
+*.keystore
+*.jks
