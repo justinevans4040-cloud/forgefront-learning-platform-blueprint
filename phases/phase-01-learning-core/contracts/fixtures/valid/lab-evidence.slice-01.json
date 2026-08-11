@@ -1,0 +1,18 @@
+{
+  "schema_id": "forgefront.learning.core/v1",
+  "schema_version": 1,
+  "kind": "lab_evidence",
+  "launch_id": "launch-da-dist-001",
+  "scenario_id": "da-dist-shape-lab-01",
+  "checks": [
+    {
+      "check_id": "mean-vs-shape",
+      "passed": true,
+      "detail": "Mean recorded; right skew noted"
+    }
+  ],
+  "score": 1,
+  "artifact_refs": ["artifact-notes-001"],
+  "completed_at": "2026-08-10T18:18:00.000Z",
+  "completion_signature": "sig_test_only_not_for_production_0001_abcdef"
+}

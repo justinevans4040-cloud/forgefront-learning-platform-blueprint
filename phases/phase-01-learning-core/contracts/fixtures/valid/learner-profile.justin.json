@@ -1,0 +1,14 @@
+{
+  "schema_id": "forgefront.learning.core/v1",
+  "schema_version": 1,
+  "kind": "learner_profile",
+  "learner_id": "learner-local-001",
+  "display_name": "Justin",
+  "locale": "en",
+  "accessibility": {
+    "high_contrast": false,
+    "reduced_motion": false,
+    "text_size": "standard"
+  },
+  "created_at": "2026-08-10T12:00:00.000Z"
+}

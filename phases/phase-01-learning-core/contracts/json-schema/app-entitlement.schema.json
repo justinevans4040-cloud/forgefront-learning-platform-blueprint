@@ -1,0 +1,77 @@
+{
+  "$ref": "#/definitions/app-entitlement",
+  "definitions": {
+    "app-entitlement": {
+      "type": "object",
+      "properties": {
+        "schema_id": {
+          "type": "string",
+          "const": "forgefront.learning.core/v1"
+        },
+        "schema_version": {
+          "type": "number",
+          "const": 1
+        },
+        "kind": {
+          "type": "string",
+          "const": "app_entitlement"
+        },
+        "product_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-z0-9][a-z0-9._:-]*$"
+        },
+        "license_state": {
+          "type": "string",
+          "enum": [
+            "unknown",
+            "demo",
+            "active",
+            "grace",
+            "expired",
+            "revoked"
+          ]
+        },
+        "last_verified": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "grace_state": {
+          "type": "string",
+          "enum": [
+            "none",
+            "active",
+            "exhausted"
+          ],
+          "default": "none"
+        },
+        "source": {
+          "type": "string",
+          "enum": [
+            "microsoft_store",
+            "stripe",
+            "dev_override",
+            "none"
+          ]
+        },
+        "verified_outside_renderer": {
+          "type": "boolean",
+          "const": true
+        }
+      },
+      "required": [
+        "schema_id",
+        "schema_version",
+        "kind",
+        "product_id",
+        "license_state",
+        "last_verified",
+        "source",
+        "verified_outside_renderer"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "$schema": "http://json-schema.org/draft-07/schema#"
+}

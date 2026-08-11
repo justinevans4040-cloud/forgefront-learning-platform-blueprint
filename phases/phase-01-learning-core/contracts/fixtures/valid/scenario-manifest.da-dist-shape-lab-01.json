@@ -1,0 +1,35 @@
+{
+  "schema_id": "forgefront.learning.core/v1",
+  "schema_version": 1,
+  "kind": "scenario_manifest",
+  "scenario_id": "da-dist-shape-lab-01",
+  "version": "1",
+  "subject_app": "data-analytics",
+  "lesson_id": "da-distributions-01",
+  "language": "en",
+  "environment_class": "sandbox",
+  "required_entitlements": ["forgefront.data-analytics", "forgefront.terminal-forge"],
+  "objectives": [
+    "Load a dataset and compare mean vs distribution shape",
+    "Identify a misleading average"
+  ],
+  "prerequisites": ["da-distributions-01"],
+  "allowed_commands": ["python summarize.py", "python plot_hist.py"],
+  "forbidden_actions": ["network.egress", "host.mount"],
+  "requested_scopes": ["filesystem"],
+  "validation_checks": [
+    {
+      "check_id": "mean-vs-shape",
+      "description": "Learner records both mean and a shape observation"
+    }
+  ],
+  "cleanup_policy": "destroy",
+  "artifact_policy": "minimal",
+  "time_to_live_seconds": 1800,
+  "source_review": {
+    "author": "ForgeFront Curriculum",
+    "reviewer": "Justin Evans",
+    "reviewed_at": "2026-08-10T16:00:00.000Z",
+    "change_log": "Initial dual-slice lab for distributions module"
+  }
+}

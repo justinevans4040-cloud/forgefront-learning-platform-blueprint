@@ -1,0 +1,164 @@
+{
+  "$ref": "#/definitions/progress-store",
+  "definitions": {
+    "progress-store": {
+      "type": "object",
+      "properties": {
+        "schema_id": {
+          "type": "string",
+          "const": "forgefront.learning.core/v1"
+        },
+        "schema_version": {
+          "type": "number",
+          "const": 1
+        },
+        "kind": {
+          "type": "string",
+          "const": "progress_store"
+        },
+        "learner_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-z0-9][a-z0-9._:-]*$"
+        },
+        "app_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-z0-9][a-z0-9._:-]*$"
+        },
+        "records": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "lesson_id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128,
+                "pattern": "^[a-z0-9][a-z0-9._:-]*$"
+              },
+              "viewed": {
+                "type": "boolean",
+                "default": false
+              },
+              "understood": {
+                "type": "boolean",
+                "default": false
+              },
+              "applied": {
+                "type": "boolean",
+                "default": false
+              },
+              "validated": {
+                "type": "boolean",
+                "default": false
+              },
+              "mastered": {
+                "type": "boolean",
+                "default": false
+              },
+              "highest_state": {
+                "type": "string",
+                "enum": [
+                  "viewed",
+                  "understood",
+                  "applied",
+                  "validated",
+                  "mastered"
+                ],
+                "default": "viewed"
+              },
+              "updated_at": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "evidence_refs": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128,
+                  "pattern": "^[a-z0-9][a-z0-9._:-]*$"
+                },
+                "default": []
+              }
+            },
+            "required": [
+              "lesson_id",
+              "updated_at"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "attempts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "attempt_id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128,
+                "pattern": "^[a-z0-9][a-z0-9._:-]*$"
+              },
+              "item_id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128,
+                "pattern": "^[a-z0-9][a-z0-9._:-]*$"
+              },
+              "lesson_id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128,
+                "pattern": "^[a-z0-9][a-z0-9._:-]*$"
+              },
+              "response": {},
+              "result": {
+                "type": "string",
+                "enum": [
+                  "pass",
+                  "fail"
+                ]
+              },
+              "confidence": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "timestamp": {
+                "type": "string",
+                "format": "date-time"
+              }
+            },
+            "required": [
+              "attempt_id",
+              "item_id",
+              "lesson_id",
+              "result",
+              "timestamp"
+            ],
+            "additionalProperties": false
+          },
+          "default": []
+        },
+        "migrated_from_schema_version": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "schema_id",
+        "schema_version",
+        "kind",
+        "learner_id",
+        "app_id",
+        "records"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "$schema": "http://json-schema.org/draft-07/schema#"
+}

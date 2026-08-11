@@ -1,0 +1,11 @@
+{
+  "schema_id": "forgefront.learning.core/v1",
+  "schema_version": 1,
+  "kind": "app_entitlement",
+  "product_id": "forgefront.data-analytics",
+  "license_state": "active",
+  "last_verified": "2026-08-10T18:05:00.000Z",
+  "grace_state": "none",
+  "source": "dev_override",
+  "verified_outside_renderer": false
+}

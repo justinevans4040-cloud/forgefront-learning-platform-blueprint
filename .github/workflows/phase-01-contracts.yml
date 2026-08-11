@@ -1,0 +1,39 @@
+name: Phase 01 Learning Core contracts
+
+on:
+  push:
+    paths:
+      - "phases/phase-01-learning-core/**"
+      - ".github/workflows/phase-01-contracts.yml"
+  pull_request:
+    paths:
+      - "phases/phase-01-learning-core/**"
+      - ".github/workflows/phase-01-contracts.yml"
+
+jobs:
+  contracts:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: phases/phase-01-learning-core/contracts
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: phases/phase-01-learning-core/contracts/package-lock.json
+      - name: Install
+        run: npm ci
+      - name: Generate JSON Schema
+        run: npm run generate
+      - name: Fail if generated schemas drifted
+        run: |
+          git add -N json-schema
+          git diff --exit-code -- json-schema
+      - name: Validate fixtures
+        run: npm run validate
+      - name: Bilingual parity
+        run: npm run parity
+      - name: Typecheck
+        run: npm run build

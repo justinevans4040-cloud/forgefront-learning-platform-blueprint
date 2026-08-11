@@ -1,0 +1,547 @@
+{
+  "$ref": "#/definitions/curriculum-package",
+  "definitions": {
+    "curriculum-package": {
+      "type": "object",
+      "properties": {
+        "schema_id": {
+          "type": "string",
+          "const": "forgefront.learning.core/v1"
+        },
+        "schema_version": {
+          "type": "number",
+          "const": 1
+        },
+        "kind": {
+          "type": "string",
+          "const": "curriculum_package"
+        },
+        "app_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-z0-9][a-z0-9._:-]*$"
+        },
+        "curriculum_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "language_bundle": {
+          "type": "string",
+          "const": "en+es"
+        },
+        "checksum": {
+          "type": "string",
+          "minLength": 8
+        },
+        "release_notes": {
+          "type": "object",
+          "properties": {
+            "en": {
+              "type": "string",
+              "minLength": 1
+            },
+            "es": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "en",
+            "es"
+          ],
+          "additionalProperties": false
+        },
+        "paths": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "path_id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128,
+                "pattern": "^[a-z0-9][a-z0-9._:-]*$"
+              },
+              "title": {
+                "type": "object",
+                "properties": {
+                  "en": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "es": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "en",
+                  "es"
+                ],
+                "additionalProperties": false
+              },
+              "sequence": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128,
+                  "pattern": "^[a-z0-9][a-z0-9._:-]*$"
+                },
+                "minItems": 1
+              },
+              "prerequisites": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128,
+                  "pattern": "^[a-z0-9][a-z0-9._:-]*$"
+                },
+                "default": []
+              },
+              "mastery_requirements": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "understood",
+                    "applied",
+                    "validated",
+                    "mastered"
+                  ]
+                },
+                "default": [
+                  "validated"
+                ]
+              }
+            },
+            "required": [
+              "path_id",
+              "title",
+              "sequence"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1
+        },
+        "lessons": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "lesson_id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128,
+                "pattern": "^[a-z0-9][a-z0-9._:-]*$"
+              },
+              "version": {
+                "type": "string",
+                "minLength": 1
+              },
+              "path_id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128,
+                "pattern": "^[a-z0-9][a-z0-9._:-]*$"
+              },
+              "difficulty": {
+                "type": "string",
+                "enum": [
+                  "intro",
+                  "core",
+                  "advanced"
+                ]
+              },
+              "estimated_minutes": {
+                "type": "integer",
+                "exclusiveMinimum": 0
+              },
+              "objectives": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "en": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "es": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "en",
+                    "es"
+                  ],
+                  "additionalProperties": false
+                },
+                "minItems": 1
+              },
+              "theory": {
+                "type": "object",
+                "properties": {
+                  "en": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "es": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "en",
+                  "es"
+                ],
+                "additionalProperties": false
+              },
+              "mental_model": {
+                "type": "object",
+                "properties": {
+                  "en": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "es": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "en",
+                  "es"
+                ],
+                "additionalProperties": false
+              },
+              "risks": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "en": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "es": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "en",
+                    "es"
+                  ],
+                  "additionalProperties": false
+                },
+                "default": []
+              },
+              "best_practice_gate": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "en": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "es": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "en",
+                    "es"
+                  ],
+                  "additionalProperties": false
+                },
+                "minItems": 1
+              },
+              "checks": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "item_id": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 128,
+                      "pattern": "^[a-z0-9][a-z0-9._:-]*$"
+                    },
+                    "kind": {
+                      "type": "string",
+                      "enum": [
+                        "retrieval",
+                        "prediction",
+                        "diagnosis",
+                        "misconception",
+                        "confidence"
+                      ]
+                    },
+                    "prompt": {
+                      "type": "object",
+                      "properties": {
+                        "en": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "es": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      },
+                      "required": [
+                        "en",
+                        "es"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "rationale": {
+                      "type": "object",
+                      "properties": {
+                        "en": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "es": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      },
+                      "required": [
+                        "en",
+                        "es"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "item_id",
+                    "kind",
+                    "prompt"
+                  ],
+                  "additionalProperties": false
+                },
+                "minItems": 1
+              },
+              "lab_mapping": {
+                "type": "object",
+                "properties": {
+                  "scenario_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 128,
+                    "pattern": "^[a-z0-9][a-z0-9._:-]*$"
+                  },
+                  "required": {
+                    "type": "boolean",
+                    "default": true
+                  },
+                  "environment_class": {
+                    "type": "string",
+                    "enum": [
+                      "explain",
+                      "simulate",
+                      "sandbox",
+                      "local",
+                      "connected"
+                    ]
+                  },
+                  "capstone_kind": {
+                    "type": "string",
+                    "enum": [
+                      "practice",
+                      "test"
+                    ]
+                  }
+                },
+                "required": [
+                  "scenario_id",
+                  "environment_class",
+                  "capstone_kind"
+                ],
+                "additionalProperties": false
+              },
+              "source_records": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128,
+                  "pattern": "^[a-z0-9][a-z0-9._:-]*$"
+                },
+                "default": []
+              }
+            },
+            "required": [
+              "lesson_id",
+              "version",
+              "path_id",
+              "difficulty",
+              "estimated_minutes",
+              "objectives",
+              "theory",
+              "mental_model",
+              "best_practice_gate",
+              "checks"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "concept_id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128,
+                "pattern": "^[a-z0-9][a-z0-9._:-]*$"
+              },
+              "terms": {
+                "type": "object",
+                "properties": {
+                  "en": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "es": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "en",
+                  "es"
+                ],
+                "additionalProperties": false
+              },
+              "definition": {
+                "type": "object",
+                "properties": {
+                  "en": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "es": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "en",
+                  "es"
+                ],
+                "additionalProperties": false
+              },
+              "prerequisites": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128,
+                  "pattern": "^[a-z0-9][a-z0-9._:-]*$"
+                },
+                "default": []
+              },
+              "related_lessons": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128,
+                  "pattern": "^[a-z0-9][a-z0-9._:-]*$"
+                },
+                "default": []
+              },
+              "source_records": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128,
+                  "pattern": "^[a-z0-9][a-z0-9._:-]*$"
+                },
+                "default": []
+              }
+            },
+            "required": [
+              "concept_id",
+              "terms",
+              "definition"
+            ],
+            "additionalProperties": false
+          },
+          "default": []
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "source_id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128,
+                "pattern": "^[a-z0-9][a-z0-9._:-]*$"
+              },
+              "title": {
+                "type": "string",
+                "minLength": 1
+              },
+              "publisher": {
+                "type": "string",
+                "minLength": 1
+              },
+              "url": {
+                "type": "string",
+                "format": "uri"
+              },
+              "reviewed_at": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "applicable_lessons": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128,
+                  "pattern": "^[a-z0-9][a-z0-9._:-]*$"
+                },
+                "default": []
+              }
+            },
+            "required": [
+              "source_id",
+              "title",
+              "reviewed_at"
+            ],
+            "additionalProperties": false
+          },
+          "default": []
+        }
+      },
+      "required": [
+        "schema_id",
+        "schema_version",
+        "kind",
+        "app_id",
+        "curriculum_version",
+        "language_bundle",
+        "checksum",
+        "release_notes",
+        "paths",
+        "lessons"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "$schema": "http://json-schema.org/draft-07/schema#"
+}

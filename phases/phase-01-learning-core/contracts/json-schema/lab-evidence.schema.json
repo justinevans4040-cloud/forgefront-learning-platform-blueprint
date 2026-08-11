@@ -1,0 +1,94 @@
+{
+  "$ref": "#/definitions/lab-evidence",
+  "definitions": {
+    "lab-evidence": {
+      "type": "object",
+      "properties": {
+        "schema_id": {
+          "type": "string",
+          "const": "forgefront.learning.core/v1"
+        },
+        "schema_version": {
+          "type": "number",
+          "const": 1
+        },
+        "kind": {
+          "type": "string",
+          "const": "lab_evidence"
+        },
+        "launch_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-z0-9][a-z0-9._:-]*$"
+        },
+        "scenario_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-z0-9][a-z0-9._:-]*$"
+        },
+        "checks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "check_id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128,
+                "pattern": "^[a-z0-9][a-z0-9._:-]*$"
+              },
+              "passed": {
+                "type": "boolean"
+              },
+              "detail": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "check_id",
+              "passed"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "score": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "artifact_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[a-z0-9][a-z0-9._:-]*$"
+          },
+          "default": []
+        },
+        "completed_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "completion_signature": {
+          "type": "string",
+          "minLength": 32
+        }
+      },
+      "required": [
+        "schema_id",
+        "schema_version",
+        "kind",
+        "launch_id",
+        "scenario_id",
+        "checks",
+        "completed_at",
+        "completion_signature"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "$schema": "http://json-schema.org/draft-07/schema#"
+}

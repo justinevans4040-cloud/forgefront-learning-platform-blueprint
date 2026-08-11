@@ -1,6 +1,6 @@
 # Phase 01 — Learning Core contracts
 
-**Status:** In progress  
+**Status:** Complete (contracts package + CI)  
 **Exit condition:** Learning Core specification is written, schemas validate fixtures in CI, and Release tag `phase-01-learning-core` exists on GitHub.
 
 ## Purpose

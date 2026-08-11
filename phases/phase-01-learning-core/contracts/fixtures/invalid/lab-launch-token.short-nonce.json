@@ -1,0 +1,17 @@
+{
+  "schema_id": "forgefront.learning.core/v1",
+  "schema_version": 1,
+  "kind": "lab_launch_token_claims",
+  "launch_id": "launch-bad",
+  "scenario_id": "da-dist-shape-lab-01",
+  "scenario_version": "1",
+  "app_id": "data-analytics",
+  "lesson_id": "da-distributions-01",
+  "learner_id": "learner-local-001",
+  "locale": "en",
+  "scopes": ["filesystem"],
+  "nonce": "short",
+  "iat": "2026-08-10T18:10:00.000Z",
+  "exp": "2026-08-10T18:20:00.000Z",
+  "audience": "terminal-forge"
+}

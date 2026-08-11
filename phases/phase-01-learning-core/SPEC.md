@@ -59,3 +59,4 @@ Fail closed on expired, mismatched, or replayed tokens.
 ## Changelog
 
 - 2026-08-10 — Skeleton created under Phase 01 (spine locked).
+- 2026-08-10 — Zod contracts + committed JSON Schema + fixtures + CI (`@forgefront/learning-core-contracts` v0.1.0). First Data Analytics dual-slice sample: `da-distributions-01` ↔ `da-dist-shape-lab-01`.

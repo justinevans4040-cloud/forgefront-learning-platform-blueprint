@@ -6,9 +6,10 @@ _blueprint_extract.txt
 Thumbs.db
 *.log
 
-# Node (when contracts package lands)
+# Node (contracts package)
 node_modules/
 **/node_modules/
+**/dist/
 
 # Env / secrets
 .env

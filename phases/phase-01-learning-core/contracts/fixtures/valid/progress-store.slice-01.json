@@ -1,0 +1,31 @@
+{
+  "schema_id": "forgefront.learning.core/v1",
+  "schema_version": 1,
+  "kind": "progress_store",
+  "learner_id": "learner-local-001",
+  "app_id": "data-analytics",
+  "records": [
+    {
+      "lesson_id": "da-distributions-01",
+      "viewed": true,
+      "understood": true,
+      "applied": false,
+      "validated": false,
+      "mastered": false,
+      "highest_state": "understood",
+      "updated_at": "2026-08-10T18:00:00.000Z",
+      "evidence_refs": ["attempt-da-distributions-01-q1"]
+    }
+  ],
+  "attempts": [
+    {
+      "attempt_id": "attempt-da-distributions-01-q1",
+      "item_id": "da-distributions-01-q1",
+      "lesson_id": "da-distributions-01",
+      "response": { "choice": "tails-differ" },
+      "result": "pass",
+      "confidence": 0.8,
+      "timestamp": "2026-08-10T17:55:00.000Z"
+    }
+  ]
+}

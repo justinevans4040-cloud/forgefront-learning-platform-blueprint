@@ -1,0 +1,210 @@
+{
+  "$ref": "#/definitions/scenario-manifest",
+  "definitions": {
+    "scenario-manifest": {
+      "type": "object",
+      "properties": {
+        "schema_id": {
+          "type": "string",
+          "const": "forgefront.learning.core/v1"
+        },
+        "schema_version": {
+          "type": "number",
+          "const": 1
+        },
+        "kind": {
+          "type": "string",
+          "const": "scenario_manifest"
+        },
+        "scenario_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-z0-9][a-z0-9._:-]*$"
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "subject_app": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-z0-9][a-z0-9._:-]*$"
+        },
+        "lesson_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-z0-9][a-z0-9._:-]*$"
+        },
+        "language": {
+          "type": "string",
+          "enum": [
+            "en",
+            "es"
+          ]
+        },
+        "environment_class": {
+          "type": "string",
+          "enum": [
+            "explain",
+            "simulate",
+            "sandbox",
+            "local",
+            "connected"
+          ]
+        },
+        "required_entitlements": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[a-z0-9][a-z0-9._:-]*$"
+          },
+          "minItems": 1
+        },
+        "objectives": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1
+        },
+        "prerequisites": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[a-z0-9][a-z0-9._:-]*$"
+          },
+          "default": []
+        },
+        "allowed_commands": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "default": []
+        },
+        "forbidden_actions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "default": []
+        },
+        "requested_scopes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "filesystem",
+              "network",
+              "process",
+              "connector"
+            ]
+          },
+          "default": []
+        },
+        "validation_checks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "check_id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128,
+                "pattern": "^[a-z0-9][a-z0-9._:-]*$"
+              },
+              "description": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "check_id",
+              "description"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1
+        },
+        "cleanup_policy": {
+          "type": "string",
+          "enum": [
+            "reset",
+            "preserve_artifact",
+            "destroy"
+          ]
+        },
+        "artifact_policy": {
+          "type": "string",
+          "enum": [
+            "none",
+            "minimal",
+            "full"
+          ]
+        },
+        "time_to_live_seconds": {
+          "type": "integer",
+          "exclusiveMinimum": 0
+        },
+        "source_review": {
+          "type": "object",
+          "properties": {
+            "author": {
+              "type": "string",
+              "minLength": 1
+            },
+            "reviewer": {
+              "type": "string",
+              "minLength": 1
+            },
+            "reviewed_at": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "change_log": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "author",
+            "reviewer",
+            "reviewed_at",
+            "change_log"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "schema_id",
+        "schema_version",
+        "kind",
+        "scenario_id",
+        "version",
+        "subject_app",
+        "lesson_id",
+        "language",
+        "environment_class",
+        "required_entitlements",
+        "objectives",
+        "validation_checks",
+        "cleanup_policy",
+        "artifact_policy",
+        "time_to_live_seconds",
+        "source_review"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "$schema": "http://json-schema.org/draft-07/schema#"
+}

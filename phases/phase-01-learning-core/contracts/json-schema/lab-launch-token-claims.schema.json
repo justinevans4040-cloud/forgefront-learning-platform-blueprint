@@ -1,0 +1,110 @@
+{
+  "$ref": "#/definitions/lab-launch-token-claims",
+  "definitions": {
+    "lab-launch-token-claims": {
+      "type": "object",
+      "properties": {
+        "schema_id": {
+          "type": "string",
+          "const": "forgefront.learning.core/v1"
+        },
+        "schema_version": {
+          "type": "number",
+          "const": 1
+        },
+        "kind": {
+          "type": "string",
+          "const": "lab_launch_token_claims"
+        },
+        "launch_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-z0-9][a-z0-9._:-]*$"
+        },
+        "scenario_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-z0-9][a-z0-9._:-]*$"
+        },
+        "scenario_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "app_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-z0-9][a-z0-9._:-]*$"
+        },
+        "lesson_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-z0-9][a-z0-9._:-]*$"
+        },
+        "learner_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-z0-9][a-z0-9._:-]*$"
+        },
+        "locale": {
+          "type": "string",
+          "enum": [
+            "en",
+            "es"
+          ]
+        },
+        "scopes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "filesystem",
+              "network",
+              "process",
+              "connector"
+            ]
+          }
+        },
+        "nonce": {
+          "type": "string",
+          "minLength": 16
+        },
+        "iat": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "exp": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "audience": {
+          "type": "string",
+          "const": "terminal-forge"
+        }
+      },
+      "required": [
+        "schema_id",
+        "schema_version",
+        "kind",
+        "launch_id",
+        "scenario_id",
+        "scenario_version",
+        "app_id",
+        "lesson_id",
+        "learner_id",
+        "locale",
+        "scopes",
+        "nonce",
+        "iat",
+        "exp",
+        "audience"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "$schema": "http://json-schema.org/draft-07/schema#"
+}

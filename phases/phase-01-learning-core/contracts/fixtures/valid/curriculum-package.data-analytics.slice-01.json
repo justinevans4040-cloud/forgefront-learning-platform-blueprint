@@ -1,0 +1,106 @@
+{
+  "schema_id": "forgefront.learning.core/v1",
+  "schema_version": 1,
+  "kind": "curriculum_package",
+  "app_id": "data-analytics",
+  "curriculum_version": "0.1.0-slice-01",
+  "language_bundle": "en+es",
+  "checksum": "da01deadbeef01",
+  "release_notes": {
+    "en": "Slice 01 — Distributions and summary sense.",
+    "es": "Corte 01 — Distribuciones y sentido de resumen."
+  },
+  "paths": [
+    {
+      "path_id": "da-foundations",
+      "title": {
+        "en": "Analytics Foundations",
+        "es": "Fundamentos de analítica"
+      },
+      "sequence": ["da-distributions-01"],
+      "prerequisites": [],
+      "mastery_requirements": ["validated"]
+    }
+  ],
+  "lessons": [
+    {
+      "lesson_id": "da-distributions-01",
+      "version": "1",
+      "path_id": "da-foundations",
+      "difficulty": "intro",
+      "estimated_minutes": 25,
+      "objectives": [
+        {
+          "en": "Explain what a distribution is and why averages alone mislead.",
+          "es": "Explicar qué es una distribución y por qué los promedios solos engañan."
+        }
+      ],
+      "theory": {
+        "en": "A distribution shows how values spread. The mean can hide skew, gaps, and multimodal shape.",
+        "es": "Una distribución muestra cómo se dispersan los valores. La media puede ocultar sesgo, huecos y formas multimodales."
+      },
+      "mental_model": {
+        "en": "Shape before summary — see the cloud of points before trusting one number.",
+        "es": "Forma antes que resumen — mira la nube de puntos antes de confiar en un número."
+      },
+      "risks": [
+        {
+          "en": "Reporting only the average in a skewed ops metric.",
+          "es": "Reportar solo el promedio en una métrica operativa sesgada."
+        }
+      ],
+      "best_practice_gate": [
+        {
+          "en": "Always pair a summary statistic with a view of the distribution.",
+          "es": "Siempre combina una estadística resumen con una vista de la distribución."
+        }
+      ],
+      "checks": [
+        {
+          "item_id": "da-distributions-01-q1",
+          "kind": "retrieval",
+          "prompt": {
+            "en": "Why can two teams share the same mean latency and still have different pain?",
+            "es": "¿Por qué dos equipos pueden compartir la misma latencia media y aun así sentir dolores distintos?"
+          },
+          "rationale": {
+            "en": "Tails and variance differ even when means match.",
+            "es": "Las colas y la varianza difieren aunque las medias coincidan."
+          }
+        }
+      ],
+      "lab_mapping": {
+        "scenario_id": "da-dist-shape-lab-01",
+        "required": true,
+        "environment_class": "sandbox",
+        "capstone_kind": "practice"
+      },
+      "source_records": ["src-tukey-eda"]
+    }
+  ],
+  "concepts": [
+    {
+      "concept_id": "distribution",
+      "terms": {
+        "en": "distribution",
+        "es": "distribución"
+      },
+      "definition": {
+        "en": "The pattern of how values occur across a range.",
+        "es": "El patrón de cómo ocurren los valores a lo largo de un rango."
+      },
+      "prerequisites": [],
+      "related_lessons": ["da-distributions-01"],
+      "source_records": ["src-tukey-eda"]
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "src-tukey-eda",
+      "title": "Exploratory Data Analysis (conceptual lineage)",
+      "publisher": "ForgeFront Systems curriculum notes",
+      "reviewed_at": "2026-08-10T17:00:00.000Z",
+      "applicable_lessons": ["da-distributions-01"]
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "schema_id": "forgefront.learning.core/v1",
+  "schema_version": 1,
+  "kind": "curriculum_package",
+  "app_id": "data-analytics",
+  "curriculum_version": "0.0.0-bad",
+  "language_bundle": "en+es",
+  "checksum": "bad",
+  "release_notes": {
+    "en": "Broken fixture — missing Spanish on purpose.",
+    "es": ""
+  },
+  "paths": [],
+  "lessons": []
+}
