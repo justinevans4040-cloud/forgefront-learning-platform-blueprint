@@ -26,3 +26,6 @@ Terminal Forge is the shared practical lab engine. It receives reviewed scenario
 ## Initial Artifact Provenance
 
 See `ARTIFACT_MANIFEST.tsv` for source paths, byte counts, and SHA256 hashes.
+
+## Repository Operations Template
+This repository follows the standard operating files: STATUS.md, ROADMAP.md, CHANGELOG.md, CONTRIBUTING.md, SECURITY.md, GOVERNANCE.md, and REPO_TEMPLATE.md.
